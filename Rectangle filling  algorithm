@@ -1,0 +1,30 @@
+import matplotlib.pyplot as plt
+
+xmin = int(input("Enter xmin: "))
+ymin = int(input("Enter ymin: "))
+
+xmax = int(input("Enter xmax: "))
+ymax = int(input("Enter ymax: "))
+
+X = []
+Y = []
+
+for y in range(ymin, ymax + 1):
+    for x in range(xmin, xmax + 1):
+        X.append(x)
+        Y.append(y)
+
+plt.plot(X, Y, 'go', markersize=2, label='Filled Rectangle')
+plt.plot(
+    [xmin,xmax,xmax,xmin,xmin],
+    [ymin,ymin,ymax,ymax,ymin],
+    color='green'
+)
+
+plt.title("Rectangle Filling Algorithm")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.grid(True)
+plt.legend()
+plt.axis('equal')
+plt.show()
