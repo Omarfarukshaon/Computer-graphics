@@ -1,0 +1,28 @@
+import matplotlib.pyplot as plt
+
+r= int (input("Enter radius: "))
+x=0 
+y=r
+p=3-2*r
+
+X=[]
+Y=[]
+
+while x<=y:
+    X.extend([x,y,-x,-y,x,y,-x,-y])
+    Y.extend([y,x,y,x,-y,-x,-y,-x])
+    if p<0:
+        p=p+4*x+6
+    else:
+        p=p+4*(x-y)+10
+        y=y-1
+    x=x+1
+
+plt.plot(X,Y,'go',label='Bresenham')
+plt.title("Bresenham's Circle Drawing algorithm")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.grid(True)
+plt.legend()
+plt.axis('equal')
+plt.show()
