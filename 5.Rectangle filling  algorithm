@@ -1,10 +1,10 @@
 import matplotlib.pyplot as plt
 
-xmin = int(input("Enter xmin: "))
-ymin = int(input("Enter ymin: "))
+xmin = int(input("Enter minimum x-coordinate: "))
+ymin = int(input("Enter minimum y-coordinate: "))
 
-xmax = int(input("Enter xmax: "))
-ymax = int(input("Enter ymax: "))
+xmax = int(input("Enter maximum x-coordinate: "))
+ymax = int(input("Enter maximum y-coordinate: "))
 
 X = []
 Y = []
@@ -14,17 +14,15 @@ for y in range(ymin, ymax + 1):
         X.append(x)
         Y.append(y)
 
-plt.plot(X, Y, 'go', markersize=2, label='Filled Rectangle')
-plt.plot(
-    [xmin,xmax,xmax,xmin,xmin],
-    [ymin,ymin,ymax,ymax,ymin],
-    color='green'
-)
+plt.plot(X, Y, color='green', marker='s', label='Filled Rectangle')
 
-plt.title("Rectangle Filling Algorithm")
+plt.title("Polygon (Rectangle) Filling Algorithm")
 plt.xlabel("X-axis")
 plt.ylabel("Y-axis")
+
 plt.grid(True)
 plt.legend()
 plt.axis('equal')
+
+plt.savefig("Rectangle Filling.jpg")
 plt.show()
